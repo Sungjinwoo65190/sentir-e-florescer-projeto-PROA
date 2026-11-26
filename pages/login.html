@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Sentir e Florescer</title>
+
+    <script src="https://kit.fontawesome.com/0d564c5b59.js" crossorigin="anonymous"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/CSS/style.css">
+</head>
+
+<body class="fundo-degrade">
+
+    <main class="container-autenticacao">
+        <div class="cartao-formulario">
+
+            <div class="logo-formulario">
+                <a href="/index.html">
+                    <img src="/IMG/logo.png" alt="Logo Sentir e Florescer">
+                </a>
+            </div>
+
+            <h1>Login</h1>
+
+            <form class="formulario-padrao">
+                <div class="campo-grupo">
+                    <label for="email-login">E-mail</label>
+                    <input
+                        type="email"
+                        id="email-login"
+                        name="email"
+                        placeholder="Digite seu e-mail"
+                        required
+                    >
+                </div>
+
+                <div class="campo-grupo">
+                    <label for="senha-login">Senha</label>
+                    <input
+                        type="password"
+                        id="senha-login"
+                        name="senha"
+                        placeholder="Digite sua senha"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="botao-entrar">Entrar</button>
+            </form>
+
+            <p class="link-alternar">
+                Não tem uma conta?
+                <a href="/pages/cadastro.html">Cadastre-se</a>
+            </p>
+
+        </div>
+    </main>
+
+    <script src="/JS/script.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendário de Humor - Sentir e Florescer</title>
+
+    <script src="https://kit.fontawesome.com/0d564c5b59.js" crossorigin="anonymous"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/CSS/style.css">
+</head>
+
+<body class="fundo-degrade">
+
+    <header class="topo-interno">
+        <div class="logo-pequena">
+            <a href="/index.html">
+                <img src="" alt="Logo Sentir e Florescer">
+            </a>
+        </div>
+    </header>
+
+    <main class="container-calendario">
+        <div class="calendario">
+
+            <div class="cabecalho">
+                <button id="mes-anterior" type="button">❮</button>
+
+                <h1 id="nome-mes">Novembro de 2026</h1>
+
+                <button id="mes-proximo" type="button">❯</button>
+            </div>
+
+            <div class="dias-semana">
+                <div>DOM.</div>
+                <div>SEG.</div>
+                <div>TER.</div>
+                <div>QUA.</div>
+                <div>QUI.</div>
+                <div>SEX.</div>
+                <div>SÁB.</div>
+            </div>
+
+            <div id="dias-calendario"></div>
+
+            <div class="rodape-calendario">
+                <a href="/pages/autoavaliacao.html" class="botao-autoavaliacao">
+                    Autoavaliação
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <div class="modal-sentimento" id="modal-sentimento">
+        <div class="conteudo-modal">
+
+            <button id="fechar-modal" type="button">X</button>
+
+            <h2>Como está se sentindo agora?</h2>
+
+            <p id="data-selecionada"></p>
+
+            <!-- Registros cadastrados -->
+            <div id="lista-registros"></div>
+
+            <!-- Formulário de sentimentos -->
+            <form id="form-sentimento">
+
+                <div class="campo-grupo">
+                    <label for="horario">Horário:</label>
+                    <input type="time" id="horario" required>
+                </div>
+
+                <div class="campo-grupo">
+                    <label for="sentimento">Sentimento:</label>
+                    <textarea
+                        id="sentimento"
+                        rows="3"
+                        placeholder="Escreva como você está se sentindo..."
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="botoes-modal">
+                    <button type="submit" class="botao-salvar">
+                        Salvar registro
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <script src="/JS/script.js"></script>
+</body>
+
+</html>

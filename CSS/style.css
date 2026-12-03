@@ -1,0 +1,91 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Salsa','Poppins','Protest Revolution';
+   
+}
+
+.secao-inicio{ 
+    background-image: url(/IMG/fundo_inicio.png);
+    
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.secao-sobre{
+    background-image: url(/IMG/fundo_sobre.png);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-color: #f3eaf8;
+    width: 100%;
+    min-height: 100vh;
+    padding: 40px 20px;
+    
+}
+
+.container-porque-usar{
+    background-image: url(/IMG/fundo_pq.png);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    width: 100%;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+
+.secao-especialista{
+    background-image: url(/IMG/fundo_especialista.png);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    width: 100%;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.secao-humor{
+    background-image: url(/IMG/fundo_registro.png);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    width: 100%;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.secao-recursos{
+    background-image: url(/IMG/fundo_recursos.png);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    width: 100%;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.secao-perguntas{
+    background-image: url(/IMG/fundo_duvidas.png);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    width: 100%;
+    min-height: 100vh;    
+    padding: 40px 20px;
+}
+
+.secao-rodape{
+    background: linear-gradient(to bottom, #ffffff 50%, #bec0f0 50%);
+    width: 1642;
+    height: 153;
+    border-width: 1px;
+    width: 100%;
+    min-height: 100vh;
+    padding: 40px 20px;
+}

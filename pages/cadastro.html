@@ -8,7 +8,8 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Salsa&display=swap"
+        rel="stylesheet">
 
     <script src="https://kit.fontawesome.com/0d564c5b59.js" crossorigin="anonymous"></script>
     <link rel="stylesheet" href="/CSS/style.css">
@@ -20,79 +21,41 @@
         <div class="cartao-formulario">
 
             <div class="logo-formulario">
-                <a href="/index.html">
-                    <img src="" alt="Logo Sentir e Florescer">
+                <a href="/index.html" class="botao-voltar" aria-label="Voltar para o início">
+                    <i class="fa-solid fa-arrow-left-long"></i>
                 </a>
+                <img src="/IMG/logo.png" alt="Logo Sentir e Florescer">
             </div>
 
             <h1>Cadastre-se</h1>
 
-            <form class="formulario-padrao">
+            <form class="formulario-padrao" action="calendario.html">
 
                 <div class="campo-grupo">
                     <label for="nome-completo">Nome completo</label>
-                    <input
-                        type="text"
-                        id="nome-completo"
-                        name="nome"
-                        placeholder="Digite seu nome completo"
-                        required
-                    >
+                    <input type="text" id="nome-completo" name="nome" placeholder="Digite seu nome completo" required>
                 </div>
 
                 <div class="campo-grupo">
                     <label>Data de nascimento</label>
 
                     <div class="grupo-data-nascimento">
-                        <input
-                            type="text"
-                            id="dia-nasc"
-                            name="dia"
-                            placeholder="DD"
-                            maxlength="2"
-                            required
-                        >
+                        <input type="text" id="dia-nasc" name="dia" placeholder="DD" maxlength="2" required>
 
-                        <input
-                            type="text"
-                            id="mes-nasc"
-                            name="mes"
-                            placeholder="MM"
-                            maxlength="2"
-                            required
-                        >
+                        <input type="text" id="mes-nasc" name="mes" placeholder="MM" maxlength="2" required>
 
-                        <input
-                            type="text"
-                            id="ano-nasc"
-                            name="ano"
-                            placeholder="AAAA"
-                            maxlength="4"
-                            required
-                        >
+                        <input type="text" id="ano-nasc" name="ano" placeholder="AAAA" maxlength="4" required>
                     </div>
                 </div>
 
                 <div class="campo-grupo">
                     <label for="email-cadastro">E-mail</label>
-                    <input
-                        type="email"
-                        id="email-cadastro"
-                        name="email"
-                        placeholder="Digite seu e-mail"
-                        required
-                    >
+                    <input type="email" id="email-cadastro" name="email" placeholder="Digite seu e-mail" required>
                 </div>
 
                 <div class="campo-grupo">
                     <label for="senha-cadastro">Senha</label>
-                    <input
-                        type="password"
-                        id="senha-cadastro"
-                        name="senha"
-                        placeholder="Crie uma senha"
-                        required
-                    >
+                    <input type="password" id="senha-cadastro" name="senha" placeholder="Crie uma senha" required>
                 </div>
 
                 <button type="submit" class="botao-entrar">Enviar</button>
@@ -100,7 +63,7 @@
 
             <p class="link-alternar">
                 Já possui conta?
-                <a href="/pages/login.html">Faça login</a>
+                <a href="login.html">Faça login</a>
             </p>
 
         </div>

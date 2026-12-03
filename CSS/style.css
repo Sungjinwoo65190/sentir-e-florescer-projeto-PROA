@@ -1,91 +1,1623 @@
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Salsa','Poppins','Protest Revolution';
    
 }
 
-.secao-inicio{ 
+/* Evita qualquer linha branca horizontal por conta de arredondamento de pixel na tela */
+html, body {
+    overflow-x: hidden;
+    background-color: #BEC0EF;
+    scroll-behavior: smooth; /*Rolagem suave ao clicar nos links do menu */
+}
+
+.secao-inicio{ /*====== Fundo do inicio e suas classificações =========*/
     background-image: url(/IMG/fundo_inicio.png);
-    
-    background-position: center;
-    background-size: cover;
+    background-position: top center;
+    background-size: 100% calc(100% + 4px); /* Estica 4px para cobrir a borda branca inferior da imagem */
     background-repeat: no-repeat;
     width: 100%;
     min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-bottom: 40px;
 }
 
 .secao-sobre{
     background-image: url(/IMG/fundo_sobre.png);
     background-position: center;
-    background-size: cover;
+    background-size: 100% calc(100% + 4px); /* Cobre as bordas claras da imagem */
     background-repeat: no-repeat;
     background-color: #f3eaf8;
     width: 100%;
-    min-height: 100vh;
+    min-height: 85vh;
     padding: 40px 20px;
-    
+    margin-top: -2px; /* Sobrepõe 2px na seção de cima para eliminar a linha branca */
+    display: flex;
+    align-items: center;
 }
 
 .container-porque-usar{
     background-image: url(/IMG/fundo_pq.png);
     background-position: center;
-    background-size: cover;
+    background-size: 100% calc(100% + 4px); /* Cobre as bordas claras da imagem */
     background-repeat: no-repeat;
+    background-color: #EBCECE; /*  Cor de fundo de segurança caso haja subpixel */
     width: 100%;
-    min-height: 100vh;
+    min-height: 85vh;
     padding: 40px 20px;
+    margin-top: -2px; /*  Elimina a linha branca entre Sobre e Por que usar */
+    display: flex;
+    align-items: center;
 }
 
 
 .secao-especialista{
     background-image: url(/IMG/fundo_especialista.png);
     background-position: center;
-    background-size: cover;
+    background-size: 100% calc(100% + 4px); /*  Cobre as bordas claras da imagem */
     background-repeat: no-repeat;
+    background-color: #e6d3c7; /*  Cor de fundo de segurança */
     width: 100%;
-    min-height: 100vh;
-    padding: 40px 20px;
+    min-height: 85vh;
+    padding: 60px 20px;
+    margin-top: -2px; /*  Elimina a linha branca entre Por que usar e Especialista */
+    display: flex;
+    align-items: center;
 }
 
 .secao-humor{
     background-image: url(/IMG/fundo_registro.png);
     background-position: center;
-    background-size: cover;
+    background-size: 100% calc(100% + 4px); /* Cobre as bordas claras da imagem */
     background-repeat: no-repeat;
+    background-color: #f5f5e6; /*  Cor de fundo de segurança */
     width: 100%;
-    min-height: 100vh;
+    min-height: 85vh;
     padding: 40px 20px;
+    margin-top: -2px; /*  Elimina a linha branca entre Especialista e Humor */
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .secao-recursos{
     background-image: url(/IMG/fundo_recursos.png);
     background-position: center;
-    background-size: cover;
+    background-size: 100% calc(100% + 4px); /*Cobre as bordas claras da imagem */
     background-repeat: no-repeat;
+    background-color: #e9f8e5; /* Cor de fundo de segurança */
     width: 100%;
-    min-height: 100vh;
-    padding: 40px 20px;
+    min-height: 85vh;
+    margin-top: -2px; /*Elimina a linha branca entre Humor e Recursos */
+    display: flex;
+    align-items: center;
 }
 
 .secao-perguntas{
     background-image: url(/IMG/fundo_duvidas.png);
     background-position: center;
-    background-size: cover;
+    background-size: 100% calc(100% + 4px); /* Cobre as bordas claras da imagem */
     background-repeat: no-repeat;
+    background-color: #dce9fc; /*  Cor de fundo de segurança */
     width: 100%;
-    min-height: 100vh;    
-    padding: 40px 20px;
+    min-height: 85vh;
+    margin-top: -2px; /* Elimina a linha branca entre Recursos e Perguntas */
+    display: flex;
+    align-items: center;
 }
 
-.secao-rodape{
-    background: linear-gradient(to bottom, #ffffff 50%, #bec0f0 50%);
-    width: 1642;
-    height: 153;
-    border-width: 1px;
+.secao-rodape {
+    background: linear-gradient(to bottom, #FFFFFF 50%, #BEC0F0 50%);
     width: 100%;
+    padding: 40px 20px 50px;
+    margin-top: -2px; /* Garante emenda limpa com a seção de perguntas */
+}
+
+
+/*ACIMA FICARAM TODOS OS FUNDOS COM SUAS CORRESPONDENTES ESTILIZAÇÕES 
+(neste caso foi a melhor forma que encontrei para entender e me localizar enquanto desenvolvo colocava os backgrounds)*/
+
+
+/*====== ABAIXO TEM O HEADER, NAV, INICIO E TEXTO DA PRIMEIRA SESSÃO =====*/
+
+
+.barra-navegacao {
+    width: 100%; /* Garante que a barra ocupe 100% da largura da tela */
+    padding: 16px 60px 16px 32px; /*  Aproxima a logo do canto superior esquerdo */
+}
+
+
+nav{
+    display: flex;
+    /* Removido margin-left: auto que empurrava a logo para o meio da tela */
+    width: 100%;
+    align-items: center;
+    font-family: 'Salsa';
+    font-weight: bold;
+    justify-content: space-between;
+    gap: 35px;
+}
+
+/* Garante que a logo fique fixa no canto esquerdo */
+.logo {
+    margin-right: auto;
+}
+
+.logo IMG {
+    height: 75px;
+    width: auto;
+    display: block;
+    transition: transform 0.3s ease; 
+}
+
+
+.logo IMG:hover {
+    transform: scale(1.04);
+}
+
+.menu-links {
+    display: flex;
+    gap: 45px;
+    font-size: 20px;
+    text-decoration:none;
+    font-family: 'Salsa';
+    margin-right: auto; /*  Centraliza os links entre a logo e o botão */
+}
+
+.menu-links a {
+    color: #1F0386;
+    position: relative;
+    padding-bottom: 4px;
+    transition: color 0.25s ease, transform 0.2s ease;
+}
+
+.menu-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background-color: #6B6DF0;
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+.menu-links a:hover::after {
+    width: 100%;
+}
+
+a{
+    text-decoration: none;
+}
+
+/*===== ESPAÇO DOS BOTÕES ======*/
+
+.botao-cabecalho {
+    display: inline-block; 
+    background: linear-gradient(to right,#D2D3FA, #8D8FFA);
+    color: #1F0386; /*a corzinha do texto dentro do botão*/
+    padding: 12px 34px;  
+    font-weight: 600;          
+    border-radius: 19px; /*arredondou os cantos do botão*/
+    box-shadow: 0 6px 18px rgba(31, 3, 134, 0.16);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+
+.botao-cabecalho:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(31, 3, 134, 0.28);
+    filter: brightness(1.03);
+}
+
+/*efeito que escurece qnd passa o mouse por cima da navegação*/
+
+.menu-links a:hover,
+.menu-links .link-ativo {
+    color: #000000;
+    transform: translateY(-1px); 
+}
+
+.botao-roxo {
+    display: inline-block;
+    color: #1F0386;
+    background: linear-gradient(to right, #D2D3FA, #8D8FFA);
+    font-family: 'Salsa';
+    font-size: 16px;
+    font-weight: 600;
+    padding: 15px 30px; /*esse é o tamanho do botão */
+    border-radius: 10px;
+    margin-left: 100px; 
+    margin-top: 28px;        
+    margin-bottom: 40px;
+    box-shadow: 0 8px 20px rgba(31, 3, 134, 0.18);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.botao-roxo:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(31, 3, 134, 0.30);
+    filter: brightness(1.03);
+}
+
+/*=== FIM DA ESTILIZAÇÃO DOS BOTÕES ====*/
+
+
+/*========TEXTOS E O CARD PRINCIPAL DO INICIO======*/
+
+h1{
+    font-family: 'Salsa';
+    font-size: 52px;
+    font-weight: 200;
+    margin-bottom: 20px;
+    margin-top: 20px;
+    margin-left: 100px;
+    text-shadow: 0 2px 10px rgba(255, 255, 255, 0.45);/*Sombra leve para leitura nítida sobre as nuvens */
+}
+
+h3{
+    font-size: 22px;
+    font-family: 'Salsa';
+    margin-bottom: 8px;
+}
+
+/*=======ESTILIZAÇÃO p=======*/
+
+.p-inicio{
+    font-family: 'Poppins';
+    font-size: 17px;
+    font-weight: 400;
+    margin-left: 100px;
+    margin-bottom: 15px;
+}
+
+.p-caixa{
+    font-family: 'Poppins';
+    font-weight: 400;
+    font-size: 13px; 
+}
+
+
+.destaque-roxo{
+    color: #9865D8;
+    font-family:'Protest Revolution';
+    font-weight: 100;
+}
+
+
+.caixa-vantagens{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 0 60px;
+    padding: 32px 0;
+    background-color: #D9DAF6;
+    border-radius: 20px;
+    min-height: 225px;
+    align-items: center;
+    box-shadow: 0 14px 34px rgba(55, 52, 128, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+/*INFOS SOBRE OS ITENS DE VANTAGENS DA ESQUERDA (com o primeiro sendo o emoji sorrindo) PRA DIREITA*/
+
+.item-vantagem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 8px 28px;
+    transition: transform 0.25s ease; 
+}
+
+.item-dois{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 8px 28px;
+    border-left: 1px solid #9E9BE0;
+    transition: transform 0.25s ease;
+}
+
+.item-tres{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 8px 28px;
+    border-left: 1px solid #9E9BE0;
+    transition: transform 0.25s ease;
+}
+
+.item-quatro{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 8px 28px;
+    border-left: 1px solid #9E9BE0;
+    transition: transform 0.25s ease;
+}
+
+.item-vantagem:hover,
+.item-dois:hover,
+.item-tres:hover,
+.item-quatro:hover {
+    transform: translateY(-4px);
+}
+
+.icone-vantagem-azul {
+    background-color:#A6B5F0;
+    border-radius: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 16px;
+    font-size: 24px;
+    box-shadow: 0 6px 14px rgba(80, 95, 175, 0.22);
+}
+    
+
+.icone-vantagem-roxo{
+    background-color: #A28EDB;
+    border-radius: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 16px;
+    font-size: 24px;
+    box-shadow: 0 6px 14px rgba(105, 78, 168, 0.22);
+}
+/*FIM DA SESSÃO INICIO*/
+
+
+/*======COMEÇANDO A SESSÃO SOBRE=======*/
+
+.container-principal{
+    max-width: 770px;
+    padding: 40px 0 40px 96px;
+}
+
+.etiqueta-rosa{
+    display: inline-block;
+    font-size: 18px;
+    font-weight: 500;
+    background: linear-gradient(to right, #CECBFA, #FEA0C2);
+    padding: 8px 16px;
+    border-radius: 25px;       
+    margin-bottom: 24px;
+    font-family: 'Salsa';
+    box-shadow: 0 4px 12px rgba(251, 82, 164, 0.16);
+}
+
+h2{
+    font-size: 48px;
+    font-weight: 300;
+    margin-top: 20px;
+    font-family: 'Salsa';
+}
+
+.destaque-rosa{
+    font-family: 'Protest Revolution';
+    color: #FB52A4;
+}
+
+.p-sobre{
+    font-size: 20px;
+    line-height: 1.5;
+    font-family: 'Poppins';
+    font-weight: 600;
+    margin-top: 32px;
+}
+
+
+/*==========SECTION POR QUE USAR==========*/
+
+.porque-usar-texto{
+    max-width: 600px;
+    padding: 40px 0 40px 96px;
+}
+
+.destaque-laranja{
+    font-family: 'Protest Revolution';
+    color: #EF3333;
+    font-weight: 400;
+}
+
+.p-porque-usar  {
+    font-family: 'Poppins';
+    margin-bottom: 28px;
+    font-size: 17px;
+    font-weight: 400;
+}
+
+ul{
+    font-family: 'Poppins';
+}
+
+.porque-usar-texto h2 {
+    font-family: 'Salsa';
+    font-size: 50px;
+    font-weight: 400;
+    margin-bottom: 24px;
+}
+
+.p-porque-usar {
+    font-family:'Poppins';
+    font-size: 17px;
+    font-weight: 400;
+    margin-bottom: 28px;
+}
+
+.lista-beneficios {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;          
+}
+
+.lista-beneficios li {
+    display: flex;
+    align-items: center;
+    gap: 10px;                      
+    font-family: 'Poppins';
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.lista-beneficios i {
+    font-size: 16px;
+}
+
+
+/*==========SECTION ESPECIALISTA========*/
+
+.container-especialista {
+    width: 100%;
+    max-width: 960px;
+    padding: 20px 40px 20px 96px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.titulo-especialista {
+    font-family: 'Salsa';
+    font-size: 46px;
+    font-weight: 400;
+    margin: 0;
+}
+
+.secao-especialista .destaque-laranja {
+    color: #F5793A;
+}
+
+.conteudo-especialista-superior {
+    display: flex;
+    align-items: stretch;
+    gap: 32px;
+}
+
+.foto-especialista {
+    flex: 0 0 360px;
+    min-height: 290px;
+    background-color: #D9D9D9;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 12px 28px rgba(120, 75, 45, 0.16);
+}
+
+.texto-especialista {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+.texto-especialista p,
+.texto-e-ilustracao {
+    font-family: 'Poppins';
+    font-size: 15px;
+    line-height: 1.65;
+    font-weight: 400;
+    max-width: 440px;
+}
+
+.paragrafo-largo {
+    font-family: 'Poppins';
+    font-size: 15px;
+    line-height: 1.6;
+    font-weight: 700;
+    max-width: 820px;
+}
+
+
+/*========SECTION HUMOR CENTRO======*/
+
+.texto-humor-centro {
+    text-align: center;
+    max-width: 460px;
+}
+
+.texto-humor-centro h2{
+    font-family: 'Salsa';
+    font-size: 46px;
+    margin: 0 0 24px;
+}
+
+.container-humor {
+    display: flex;
+    justify-content: center;   
+    align-items: center;       
+    min-height: 420px;
+    width: 100%;
+}
+
+.destaque-amarelo{
+    color: #FFC919;
+    font-family: 'Protest Revolution';
+}
+
+.texto-humor-centro p{
+    font-family: 'Poppins';
+    font-size: 18px;
+    line-height: 1.5;
+    margin: 0 0 24px;
+}
+
+.botao-amarelo{
+    display: inline-block;
+    font-family: 'Salsa';
+    font-size: 17px;
+    color: #000000;
+    padding: 12px 32px;
+    border-radius: 12px;
+    background: linear-gradient(to right, #FFE942,#F4FFC2);
+    background-size: 200% 100%;
+    background-position: left center;
+    margin-top: 24px;
+    box-shadow: 0 8px 20px rgba(212, 165, 10, 0.24);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-position 0.35s ease;
+}
+
+.botao-amarelo:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(212, 165, 10, 0.36);
+    background-position: right center;
+}
+
+
+/*FIM DA SECTION HUMOR CENTRO*/
+
+
+/*==========SECTION RECURSOS=========*/
+
+.destaque-verde{
+    color: #08D20F;
+    font-family: 'Protest Revolution';
+    margin-left: 6px;
+    font-weight: 400;
+}
+
+.secao-recursos {
+    width: 100%;
+    padding: 70px 100px 70px 20px;
+}
+
+.container-duas-colunas {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    min-height: 500px;
+}
+
+.coluna-texto {
+    max-width: 520px;
+}
+
+.etiqueta-verde {
+    display: inline-block;
+    font-family: 'Poppins';
+    font-size: 14px;
+    font-weight: 500;
+    background: linear-gradient(to right,#E3FBDB, #AEFBA4);
+    padding: 6px 20px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 12px rgba(23, 133, 117, 0.14);
+}
+
+.coluna-texto h2 {
+    font-family: 'Salsa';
+    font-size: 42px;
+    font-weight: 400;
+    margin: 0 0 20px;
+}
+
+.coluna-texto > p {
+    font-family: 'Poppins';
+    font-size: 16px;
+    font-weight: 400;
+    max-width: 440px;
+    margin: 0 0 24px;
+}
+
+.lista-recursos {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;                 
+    font-family: 'Salsa';
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.lista-recursos li strong {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 400;
+}
+
+.lista-recursos i {
+    color: #178575;
+    font-size: 16px;
+}
+
+.lista-recursos span {
+    display: block;
+    font-family: 'Poppins';
+    font-size: 15px;
+    font-weight: 400;
+    padding-left: 26px; 
+    margin-top: 2px;
+}
+
+
+/*=========SECTION PERGUNTAS======*/
+
+.destaque-azul{
+    color:#000DFF;
+    font-family: 'Protest Revolution';
+    font-weight: 400;
+}
+
+.secao-perguntas {
+    width: 100%;
+    padding: 60px 60px 60px 96px;
+}
+
+.secao-perguntas .container-duas-colunas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 60px;
+    min-height: 0;                 
+}
+
+
+.secao-perguntas .coluna-texto {
+    flex: 0 0 460px;
+    max-width: 460px;
+    align-self: center;
+}
+
+.etiqueta-azul {
+    display: inline-block;
+    font-family: 'Poppins';
+    font-size: 14px;
+    font-weight: 500;
+    background: linear-gradient(to right, #C7CEFF,#5967FF);
+    padding: 8px 20px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 12px rgba(89, 103, 255, 0.20);
+}
+
+.secao-perguntas .coluna-texto h2 {
+    font-family: 'Salsa';
+    font-size: 42px;
+    font-weight: 400;
+    margin: 0 0 20px;
+}
+
+.secao-perguntas .coluna-texto > p {
+    font-family: 'Poppins';
+    font-size: 17px;
+    font-style: normal;            
+    font-weight: 400;
+    max-width: 440px;
+    margin: 0 0 30px;
+}
+
+.coluna-cards-perguntas {
+    flex: 1;
+    max-width: 720px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;     
+}
+
+.card-pergunta {
+    background-color: #FFFFFF;
+    border-radius: 52px;
+    padding: 18px 32px;
+    box-shadow: 0 8px 22px rgba(40, 70, 160, 0.12);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-pergunta:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(40, 70, 160, 0.24);
+}
+
+.card-pergunta p {
+    font-family: 'Poppins';
+    font-weight: 600;
+    font-size: 15px;
+    margin: 0;
+}
+
+.card-pergunta strong {
+    font-family: 'Salsa';
+    font-size: 22px;
+    font-weight: 400;
+    margin-right: 6px;
+}
+
+
+/*=======O FOOTER, TUDO SOBRE O FOOTER ESTÁ AQUI ABAIXO=======*/
+
+.banner-chamada {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    max-width: 960px;
+    padding: 20px 32px 20px 44px;
+    background: linear-gradient(to right, #E6E3FB, #C8C2F5 60%, #B3A9F2);
+    border-radius: 60px;
+    margin: 0 auto 40px;
+    box-shadow: 0 14px 32px rgba(90, 88, 185, 0.22);
+}
+
+.botao-banner {
+    font-family: 'Salsa';
+    font-size: 17px;
+    color: #FFFFFF;
+    background: linear-gradient(to right, #C9C3F8, #8D8FFA, #6B6DF0);
+    background-size: 200% 100%;
+    background-position: left center;
+    padding: 14px 28px;
+    border-radius: 40px;
+    box-shadow: 0 6px 18px rgba(107, 109, 240, 0.30);
+    transition: background-position 0.4s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.botao-banner:hover {
+    background-position: right center;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(107, 109, 240, 0.42);
+}
+
+.estrela-banner {
+    font-size: 38px;
+    line-height: 1;
+}
+
+.texto-banner {
+    flex: 1;      
+}
+
+.texto-banner h2 {
+    font-family: 'Poppins';
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.15;
+    margin: 0 0 4px;
+}
+
+.texto-banner p {
+    font-family: 'Poppins';
+    font-size: 15px;
+    font-weight: 400;
+    margin: 0;
+}
+
+
+.rodape-inferior {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr; 
+    grid-template-rows: auto auto;
+    align-items: center;
+    row-gap: 20px;
+    padding: 0 40px;
+}
+
+
+.logo-rodape IMG {
+    width: 180px;
+    height: auto;
+    margin-top: 12px;
+}
+
+.links-rodape {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    justify-self: center;
+    gap: 40px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.links-rodape a {
+    font-family: 'Salsa';
+    font-size: 20px;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.links-rodape a:hover {
+    color: black;
+    transform: translateY(-2px);
+}
+
+.redes-sociais {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    display: flex;
+    gap: 22px;
+}
+
+.redes-sociais a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    background-color: #D9C6F8C4;
+    border-radius: 10px;
+    font-size: 18px;
+    box-shadow: 0 4px 10px rgba(70, 50, 140, 0.14);
+    transition: transform 0.25s ease, color 0.2s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.redes-sociais a:hover {
+    color: black;
+    background-color: #FFFFFF;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(70, 50, 140, 0.24);
+}
+
+/* Direitos autorais que é o finalzinho do finalzinho */
+.direitos-autorais {
+    font-family: 'Poppins';
+    grid-column: 2;
+    grid-row: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+}
+
+.frase-rodape {
+    border-left: 1px solid black;
+    font-weight: 400;
+    margin-left: 24px;
+    padding-left: 24px;
+}
+
+/*PAGINA PRINCIPAL FINALIZADA*/
+
+
+/*=====PAGINA LOGIN======*/
+
+.fundo-degrade {
     min-height: 100vh;
-    padding: 40px 20px;
+    background: linear-gradient(109.5deg, #BEC0EF 8.29%, #E0F0FE 19.37%, #E0FFD7 32.86%, #F4EFC9 46.86%, #F3CDB5 59.86%, #EFC2C2 74.62%, #F6C9ED 88.48%), url(/IMG/fundo_papel.png);
+    background-attachment: fixed;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.container-autenticacao {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 44px 16px;
+    box-sizing: border-box;
+}
+
+.cartao-formulario {
+    display: flex;
+    flex-direction: column;       
+    align-items: stretch;          
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    min-height: 400px;             
+    background-color: #FFFFFF;
+    border-radius: 14px;
+    overflow: hidden;
+    padding-bottom: 36px;
+    margin: 0 auto;
+    box-shadow: 0 12px 32px rgba(60, 40, 120, 0.22);
+}
+
+/*======== PARTE LILAS COM A LOGO =======*/
+.logo-formulario {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 110px;
+    background-color: #C3C2F2;
+}
+
+.logo-formulario IMG {
+    display: block;
+    height: 88px;
+    width: auto;
+}
+
+
+.botao-voltar {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: #FFFFFF;
+    background-color: rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    border: 2px solid #FFFFFF;
+    transform: translateY(-50%);
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.botao-voltar:hover {
+    background-color: #FFFFFF;
+    color: #6B6DF0;
+    transform: translateY(-50%) scale(1.08);
+}
+
+.botao-entrar {
+    align-self: center;
+    width: 160px;
+    margin-top: 8px;
+    font-family: 'Salsa';
+    font-size: 16px;
+    color: #FFFFFF;
+    background-color: #9C9BF5;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 0;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(124, 125, 201, 0.28);
+    transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.botao-entrar:hover {
+    background-color: #7c7dc9;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(124, 125, 201, 0.38);
+}
+
+/*===== botao entrada e saida ======*/
+
+.cartao-formulario h1 {
+    font-family: 'Salsa';
+    font-size: 32px;
+    font-weight: 400;
+    text-align: center;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 2px;
+    margin: 22px 0 26px;
+}
+
+
+.formulario-padrao, .formulario-avaliacao {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;                 
+    padding: 0 36px;
+}
+
+.campo-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;                     
+}
+
+.campo-grupo label {
+    font-family: 'Salsa';
+    font-size: 17px;
+}
+
+.campo-grupo input {
+    font-family: 'Poppins';
+    font-size: 14px;
+    color: black;
+    background-color: #E6E6FA;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    height: 40px;
+    padding: 0 14px;
+    outline: none;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.campo-grupo input::placeholder {
+    color: #9A98C2;
+}
+
+.campo-grupo input:focus {
+    border-color: #9C9BF5;
+    background-color: #F1F1FD;
+}
+
+.link-alternar {
+    font-family: 'Poppins';
+    font-size: 13px;
+    text-align: center;
+    margin: 28px 0 0;
+}
+
+.link-alternar a {
+    font-family: 'Salsa';
+    font-size: 14px;
+    color: #7B7BEA;
+    text-decoration: underline;
+}
+
+.link-alternar a:hover {
+    color: #5658D9;
+}
+
+/*======== FIM DA PAGINA LOGIN =========*/
+
+/*======= INFOS DA PARTE DIA/MES/ANO DO CADASTRO ======*/
+
+.grupo-data-nascimento {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.grupo-data-nascimento input {
+    width: 100%;    
+    min-width: 0;        
+    box-sizing: border-box;
+    text-align: center;   
+    padding: 0 8px;
+}
+
+
+/*====== AQUI ABAIXO FICA O CALENDARIO ======*/
+
+.topo-interno, .topo-interno-av {
+    padding: 18px 40px 6px;
+}
+
+.logo-pequena IMG {
+    height: 62px;
+    width: auto;
+    display: block;
+    transition: transform 0.25s ease;
+}
+
+.logo-pequena IMG:hover {
+    transform: scale(1.05);
+}
+
+.container-calendario {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 20px 44px;
+}
+
+.calendario {
+    width: 100%;
+    max-width: 840px;
+    background-color: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 18px;
+    padding: 26px 36px 24px;
+    box-shadow: 0 16px 38px rgba(60, 40, 120, 0.18);
+}
+
+.calendario .cabecalho {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 28px;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+.calendario .cabecalho h1 {
+    font-family: 'Salsa';
+    font-size: 34px;
+    font-weight: 400;
+    color: #1F0386;
+    text-decoration: underline;
+    text-decoration-color: #9C9BF5;
+    text-underline-offset: 7px;
+    text-decoration-thickness: 2.5px;
+    margin: 0;
+}
+
+#mes-anterior, #mes-proximo {
+    background-color: #EFEFFD;
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: #1F0386;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+#mes-anterior:hover {
+    transform: translateX(-3px);
+    background-color: #9C9BF5;
+    color: #FFFFFF;
+}
+
+#mes-proximo:hover {
+    transform: translateX(3px);
+    background-color: #9C9BF5;
+    color: #FFFFFF;
+}
+
+.dias-semana {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    background: linear-gradient(to right, #B7B6F5, #9897F2);
+    border: 1.5px solid #9E9BE0;
+    border-bottom: none;
+    border-radius: 14px 14px 0 0;
+}
+
+.dias-semana div {
+    font-family: 'Salsa';
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    color: #FFFFFF;
+    text-align: center;
+    padding: 11px 0;
+}
+
+/* ---------- INFOS PARA O DESENVEOLVEDOR DO JAVASCRIPT CONSEGUIR LOCALIZAR ---------- */
+#dias-calendario {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    border: 1.5px solid #9E9BE0;
+    border-radius: 0 0 14px 14px;
+    overflow: hidden;
+    background-color: #FFFFFF;
+}
+
+#dias-calendario > div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 66px;
+    font-family: 'Salsa';
+    font-size: 20px;
+    color: #2B2660;
+    background-color: #FFFFFF;
+    border-right: 1px solid #D9D8F7;
+    border-bottom: 1px solid #D9D8F7;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+#dias-calendario > div:nth-child(7n) { border-right: none; }
+#dias-calendario > div:nth-last-child(-n + 7) { border-bottom: none; }
+
+#dias-calendario > div:hover {
+    background-color: #ECEBFC;
+    color: #1F0386;
+}
+
+#dias-calendario > .outro-mes {
+    color: #B8B7D8;
+    background-color: #FAFAFE;
+}
+
+#dias-calendario > .hoje {
+    background-color: #D2D3FA;
+    color: #1F0386;
+    font-weight: 700;
+}
+
+/* ========= botao de autoavaliaçao ======== */
+.rodape-calendario {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.botao-autoavaliacao {
+    font-family: 'Salsa';
+    font-size: 15px;
+    color: #1F0386;
+    background: linear-gradient(to right, #D2D3FA, #8D8FFA);
+    padding: 10px 36px;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(31, 3, 134, 0.18);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.botao-autoavaliacao:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(31, 3, 134, 0.28);
+    filter: brightness(1.03);
+}
+
+
+/* Estilização completa do modal do calendário (#modal-sentimento) conforme o protótipo do Figma */
+.modal-sentimento {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(35, 30, 75, 0.35);
+    backdrop-filter: blur(3px);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.modal-sentimento.ativo,
+.modal-sentimento.aberto {
+    display: flex;
+}
+
+.conteudo-modal {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(214, 213, 248, 0.96) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 16px;
+    padding: 28px 28px 24px;
+    box-shadow: 0 18px 42px rgba(45, 38, 105, 0.30);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+#fechar-modal {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: none;
+    background-color: #C3C2F2;
+    color: #FFFFFF;
+    font-family: 'Salsa';
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+#fechar-modal:hover {
+    background-color: #8183EE;
+    transform: scale(1.08);
+}
+
+.conteudo-modal h2 {
+    font-family: 'Salsa';
+    font-size: 22px;
+    font-weight: 400;
+    text-align: center;
+    color: #1F0386;
+    margin: 4px 0 0;
+}
+
+#data-selecionada {
+    font-family: 'Poppins';
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+    color: #5E5B99;
+    margin-bottom: 4px;
+}
+
+#lista-registros {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 130px;
+    overflow-y: auto;
+}
+
+#form-sentimento {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+#form-sentimento .campo-grupo label {
+    font-family: 'Salsa';
+    font-size: 15px;
+    color: #2B2660;
+}
+
+#form-sentimento input[type="time"],
+#form-sentimento textarea {
+    font-family: 'Poppins';
+    font-size: 14px;
+    color: #000000;
+    background-color: rgba(255, 255, 255, 0.85);
+    border: 1.5px solid #B7B6F0;
+    border-radius: 8px;
+    padding: 8px 12px;
+    outline: none;
+    resize: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+#form-sentimento input[type="time"]:focus,
+#form-sentimento textarea:focus {
+    border-color: #7B7BEA;
+    background-color: #FFFFFF;
+}
+
+.botoes-modal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.botoes-modal button {
+    font-family: 'Salsa';
+    font-size: 13px;
+    color: #FFFFFF;
+    background-color: #9C9BF5;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(107, 109, 240, 0.22);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.botoes-modal button:hover {
+    background-color: #7B7BEA;
+    transform: translateY(-2px);
+}
+
+.botoes-modal .botao-excluir {
+    background-color: #E07A8C;
+}
+
+.botoes-modal .botao-excluir:hover {
+    background-color: #C95B6F;
+}
+
+
+/*====== ESPAÇO DA AUTOAVALIAÇAO ===========*/
+
+.container-avaliacao {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 28px 16px;
+    box-sizing: border-box;
+}
+
+.cartao-avaliacao {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 540px;
+    background-color: #FDF9F0; /* Alterado: Tom creme suave estilo folha de diário */
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 16px 38px rgba(60, 40, 120, 0.20);
+    padding-bottom: 32px;
+}
+
+
+.logo-avaliacao {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 96px;
+    background: linear-gradient(to right, #C7C6F6, #B3B2F2); /* Alterado: Faixa superior com degradê lilás suave */
+}
+
+.logo-avaliacao IMG {
+    height: 74px;
+    width: auto;
+    display: block;
+}
+
+.logo-avaliacao .botao-voltar {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
+}
+
+.logo-avaliacao .botao-voltar:hover {
+    transform: translateY(-50%) scale(1.08);
+}
+
+.h1-avaliacao {
+    font-family: "Salsa", cursive;
+    font-size: 28px;
+    font-weight: 400;
+    text-align: center;
+    color: #7D6347; /* Alterado: Castanho mais nítido para leitura confortável */
+    text-decoration: underline;
+    text-decoration-color: #B7B6F5; /* Alterado: Sublinhado lilás conectando com o cabeçalho */
+    text-underline-offset: 7px;
+    text-decoration-thickness: 2.5px;
+    margin: 28px 0 30px;
+}
+
+/* ---------- Formulário ---------- */
+.formulario-avaliacao {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 0 46px;
+}
+
+.formulario-avaliacao .campo-avaliacao {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.formulario-avaliacao label {
+    font-family: "Salsa", cursive;
+    font-size: 16px; /* Alterado: Perguntas mais legíveis e acolhedoras */
+    color: #7D6347;
+}
+
+/* Select em formato de pílula lilás com seta customizada */
+.formulario-avaliacao select {
+    align-self: flex-start;
+    appearance: none; /* Alterado: Remove a seta padrão colada à borda */
+    -webkit-appearance: none;
+    font-family: "Salsa", cursive;
+    font-size: 14px;
+    color: #1F0386; /* Alterado: Contraste nítido sobre o botão lilás */
+    background-color: #D2D3FA;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F0386' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 15px;
+    border: 1.5px solid #B3B2F2;
+    border-radius: 20px;
+    padding: 8px 40px 8px 18px; /* Alterado: Respiro lateral para o texto e para a seta */
+    outline: none;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(129, 131, 238, 0.22);
+    transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.formulario-avaliacao select:hover {
+    background-color: #C3C2F2;
+    border-color: #8D8FFA;
+    transform: translateY(-1px);
+}
+
+.formulario-avaliacao select option {
+    color: #2B2660;
+    background-color: #FFFFFF;
+}
+
+/* Campos de texto: exatamente 3 linhas pautadas sem barra de rolagem indesejada */
+.formulario-avaliacao textarea {
+    width: 100%;
+    box-sizing: border-box;
+    height: 87px; /* Alterado: 3 linhas exatas (3 x 29px) alinhadas ao rows="3" do HTML */
+    font-family: 'Poppins';
+    font-size: 15px;
+    line-height: 29px;
+    color: #3D3124;
+    background-color: transparent;
+    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 28px, #B9B1A0 28px, #B9B1A0 29px);
+    background-attachment: local;
+    border: none;
+    outline: none;
+    padding: 0 4px;
+    resize: none;
+    overflow-y: auto;
+}
+
+.formulario-avaliacao textarea::placeholder {
+    color: #B9B1A0; /* Alterado: Placeholder discreto para orientar a escrita */
+    font-style: italic;
+    font-size: 14px;
+}
+
+.formulario-avaliacao textarea:focus {
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 28px,
+        #8183EE 28px,
+        #8183EE 29px
+    );
+}
+
+/* Alterado: Barra de rolagem fina caso o usuário escreva mais de 3 linhas */
+.formulario-avaliacao textarea::-webkit-scrollbar {
+    width: 5px;
+}
+
+.formulario-avaliacao textarea::-webkit-scrollbar-thumb {
+    background-color: #C3C2F2;
+    border-radius: 4px;
+}
+
+/* ---------- Botão Registrar (canto direito) ---------- */
+.rodape-registro {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+}
+
+.botao-registrar {
+    font-family: 'Salsa';
+    font-size: 15px;
+    color: #1F0386; /* Alterado: Mesmo degradê e identidade visual dos botões principais do site */
+    background: linear-gradient(to right, #D2D3FA, #8D8FFA);
+    border: none;
+    border-radius: 14px;
+    padding: 10px 38px;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(31, 3, 134, 0.18);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.botao-registrar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(31, 3, 134, 0.28);
+    filter: brightness(1.03);
 }

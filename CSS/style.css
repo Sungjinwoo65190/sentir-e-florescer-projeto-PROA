@@ -1,3 +1,5 @@
+
+
 * {
     margin: 0;
     padding: 0;
@@ -205,6 +207,16 @@ a{
     border-radius: 19px; /*arredondou os cantos do botão*/
     box-shadow: 0 6px 18px rgba(31, 3, 134, 0.16);
     transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    clip-path: polygon(
+        5% 2%, 15% 0%, 25% 2%, 35% 0%,
+        45% 2%, 55% 0%, 65% 2%, 75% 0%,
+        85% 2%, 95% 1%, 98% 8%, 100% 20%,
+        99% 40%, 100% 60%, 98% 80%, 95% 98%,
+        85% 100%, 75% 98%, 65% 100%, 55% 98%,
+        45% 100%, 35% 98%, 25% 100%, 15% 98%,
+        5% 100%, 1% 90%, 0% 70%, 1% 50%,
+        0% 30%, 2% 10%
+    );
 }
 
 
@@ -224,26 +236,41 @@ a{
 
 .botao-roxo {
     display: inline-block;
+    position: relative;
+    isolation: isolate;
+
     color: #1F0386;
-    background: linear-gradient(to right, #D2D3FA, #8D8FFA);
-    font-family: 'Salsa';
-    font-size: 16px;
-    font-weight: 600;
-    padding: 15px 30px; /*esse é o tamanho do botão */
-    border-radius: 10px;
-    margin-left: 100px; 
-    margin-top: 28px;        
+    background: transparent;
+    font-family: 'Salsa', cursive;
+    font-size: 24px;
+    font-weight: 400;
+
+    padding: 25px 40px;
+    margin-left: 100px;
+    margin-top: 28px;
     margin-bottom: 40px;
-    box-shadow: 0 8px 20px rgba(31, 3, 134, 0.18);
-    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+
+    border: none;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.botao-roxo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(to right, #D2D3FA, #8D8FFA);
+    border-radius: 25px;
+
+    filter: url(#borda-pintura);
+    z-index: -1;
 }
 
 .botao-roxo:hover {
     transform: translateY(-3px);
-    box-shadow: 0 12px 26px rgba(31, 3, 134, 0.30);
-    filter: brightness(1.03);
+    filter: brightness(1.05);
 }
-
 /*=== FIM DA ESTILIZAÇÃO DOS BOTÕES ====*/
 
 
@@ -514,6 +541,102 @@ ul{
     border-radius: 12px;
     overflow: hidden;
     box-shadow: 0 12px 28px rgba(120, 75, 45, 0.16);
+    position: relative;
+    padding: 0;
+    border: 0;
+    cursor: pointer;
+    text-align: left;
+}
+
+.foto-especialista img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 290px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.foto-especialista:hover img,
+.foto-especialista:focus-visible img {
+    transform: scale(1.04);
+}
+
+.foto-especialista:focus-visible {
+    outline: 3px solid #6B6DF0;
+    outline-offset: 3px;
+}
+
+.foto-especialista-legenda {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(31, 3, 134, 0.78);
+    color: #FFFFFF;
+    font-family: 'Poppins';
+    font-size: 14px;
+    text-align: center;
+}
+
+.modal-video-especialista {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(20, 17, 45, 0.78);
+}
+
+.modal-video-especialista[hidden] {
+    display: none;
+}
+
+.conteudo-video-especialista {
+    position: relative;
+    width: min(100%, 900px);
+    padding: 24px;
+    border-radius: 18px;
+    background: #FFFFFF;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.3);
+}
+
+.conteudo-video-especialista h2 {
+    margin: 0 48px 16px 0;
+    color: #1F0386;
+    font-size: 26px;
+}
+
+.conteudo-video-especialista video {
+    display: block;
+    width: 100%;
+    max-height: 75vh;
+    border-radius: 10px;
+    background: #000000;
+}
+
+.fechar-video-especialista {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: #D2D3FA;
+    color: #1F0386;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.fechar-video-especialista:focus-visible {
+    outline: 3px solid #6B6DF0;
+    outline-offset: 2px;
 }
 
 .texto-especialista {
@@ -1000,7 +1123,22 @@ ul{
     transform: translateY(-50%) scale(1.08);
 }
 
-.botao-entrar {
+.btn-cadastro {
+    align-self: center;
+    width: 160px;
+    margin-top: 8px;
+    font-family: 'Salsa';
+    font-size: 16px;
+    color: #FFFFFF;
+    background-color: #9C9BF5;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 0;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(124, 125, 201, 0.28);
+    transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.btn-login {
     align-self: center;
     width: 160px;
     margin-top: 8px;
@@ -1214,47 +1352,110 @@ ul{
 }
 
 /* ---------- INFOS PARA O DESENVEOLVEDOR DO JAVASCRIPT CONSEGUIR LOCALIZAR ---------- */
+/* ====== GRADE DO CALENDÁRIO ====== */
+
 #dias-calendario {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-auto-rows: 66px;
     border: 1.5px solid #9E9BE0;
     border-radius: 0 0 14px 14px;
     overflow: hidden;
     background-color: #FFFFFF;
 }
 
-#dias-calendario > div {
+/* Estilização das divs e dos botões */
+
+#dias-calendario > div,
+#dias-calendario > button {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 66px;
+
+    width: 100%;
+    height: 100%;
+    min-height: 66px;
+
     font-family: 'Salsa';
     font-size: 20px;
+    font-weight: 400;
     color: #2B2660;
+
     background-color: #FFFFFF;
+
+    border: none;
+    border-radius: 0;
     border-right: 1px solid #D9D8F7;
     border-bottom: 1px solid #D9D8F7;
+
+    padding: 0;
+    margin: 0;
+
+    appearance: none;
     cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
 }
 
-#dias-calendario > div:nth-child(7n) { border-right: none; }
-#dias-calendario > div:nth-last-child(-n + 7) { border-bottom: none; }
+/* Remove a borda direita da última coluna */
 
-#dias-calendario > div:hover {
+#dias-calendario > :nth-child(7n) {
+    border-right: none;
+}
+
+/* Remove a borda inferior da última linha */
+
+#dias-calendario > :nth-last-child(-n + 7) {
+    border-bottom: none;
+}
+
+/* Efeito hover */
+
+#dias-calendario > button:hover {
     background-color: #ECEBFC;
     color: #1F0386;
 }
 
+/* Dias de outros meses */
+
 #dias-calendario > .outro-mes {
     color: #B8B7D8;
     background-color: #FAFAFE;
+    cursor: default;
 }
+
+/* Dia atual */
 
 #dias-calendario > .hoje {
     background-color: #D2D3FA;
     color: #1F0386;
     font-weight: 700;
+}
+
+/* Dias com sentimentos registrados */
+
+#dias-calendario > .dia-registrado {
+    background-color: #E0FFD7;
+    color: #387A43;
+    font-weight: 700;
+    position: relative;
+}
+
+#dias-calendario > .dia-registrado::after {
+    content: '';
+    position: absolute;
+    bottom: 9px;
+    width: 6px;
+    height: 6px;
+    background-color: #387A43;
+    border-radius: 50%;
+}
+
+/* Dia atual com registro */
+
+#dias-calendario > .hoje.dia-registrado {
+    box-shadow: inset 0 0 0 2px #9C9BF5;
 }
 
 /* ========= botao de autoavaliaçao ======== */
@@ -1620,4 +1821,542 @@ ul{
     transform: translateY(-2px);
     box-shadow: 0 10px 22px rgba(31, 3, 134, 0.28);
     filter: brightness(1.03);
+}
+
+
+/* Responsividade geral */
+@media (max-width: 1100px) {
+    .barra-navegacao {
+        padding: 16px 32px;
+    }
+
+    .menu-links {
+        gap: 24px;
+    }
+
+    .botao-cabecalho {
+        padding: 12px 22px;
+    }
+
+    h1,
+    .p-inicio,
+    .botao-roxo {
+        margin-left: 60px;
+    }
+
+    .caixa-vantagens {
+        margin: 0 32px;
+    }
+
+    .container-principal,
+    .porque-usar-texto,
+    .container-especialista {
+        padding-left: 60px;
+    }
+
+    .secao-perguntas {
+        padding-right: 40px;
+        padding-left: 60px;
+    }
+
+    .secao-perguntas .container-duas-colunas {
+        gap: 32px;
+    }
+
+    .secao-perguntas .coluna-texto {
+        flex-basis: 400px;
+        max-width: 400px;
+    }
+}
+
+@media (max-width: 900px) {
+    .secao-inicio,
+    .secao-sobre,
+    .container-porque-usar,
+    .secao-especialista,
+    .secao-humor,
+    .secao-recursos,
+    .secao-perguntas {
+        min-height: auto;
+        height: auto;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: 100% 100%;
+    }
+
+    .barra-navegacao {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .logo {
+        margin-right: 0;
+    }
+
+    .menu-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        margin: 0;
+        gap: 28px;
+    }
+
+    .botao-cabecalho {
+        margin-left: auto;
+    }
+
+    h1 {
+        font-size: 46px;
+    }
+
+    h1,
+    .p-inicio,
+    .botao-roxo {
+        margin-left: 40px;
+    }
+
+    .caixa-vantagens {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 20px;
+        margin: 20px 32px 0;
+    }
+
+    .item-tres {
+        border-left: none;
+    }
+
+    .container-principal,
+    .porque-usar-texto {
+        max-width: 680px;
+        padding: 50px 40px;
+    }
+
+    .container-especialista {
+        max-width: 720px;
+        padding: 50px 40px;
+    }
+
+    .conteudo-especialista-superior {
+        gap: 24px;
+    }
+
+    .foto-especialista {
+        flex-basis: 300px;
+    }
+
+    .secao-recursos {
+        padding: 60px 40px;
+    }
+
+    .secao-perguntas {
+        padding: 60px 40px;
+    }
+
+    .secao-perguntas .container-duas-colunas {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .secao-perguntas .coluna-texto,
+    .secao-perguntas .coluna-texto h2,
+    .secao-perguntas .coluna-texto > p {
+        max-width: 620px;
+        flex-basis: auto;
+    }
+
+    .coluna-cards-perguntas {
+        max-width: none;
+        width: 100%;
+    }
+
+    .banner-chamada {
+        margin-right: 20px;
+        margin-left: 20px;
+    }
+
+    .rodape-inferior {
+        grid-template-columns: 1fr auto;
+        padding: 0 20px;
+    }
+
+    .links-rodape {
+        grid-column: 2;
+    }
+
+    .redes-sociais {
+        grid-column: 1 / 3;
+        grid-row: 2;
+        justify-self: center;
+    }
+
+    .direitos-autorais {
+        grid-column: 1 / 3;
+        grid-row: 3;
+    }
+}
+
+@media (max-width: 600px) {
+    .secao-inicio {
+        padding-bottom: 24px;
+    }
+
+    .barra-navegacao {
+        padding: 12px 16px;
+    }
+
+    .logo IMG {
+        height: 58px;
+    }
+
+    .botao-cabecalho {
+        font-size: 14px;
+        padding: 10px 16px;
+    }
+
+    .menu-links {
+        flex-wrap: wrap;
+        gap: 10px 18px;
+        font-size: 16px;
+    }
+
+    .conteudo-principal-inicio {
+        padding: 30px 0 10px;
+    }
+
+    h1 {
+        font-size: clamp(34px, 11vw, 44px);
+        line-height: 1.05;
+    }
+
+    h1,
+    .p-inicio,
+    .botao-roxo {
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+
+    .p-inicio {
+        font-size: 15px;
+        margin-bottom: 10px;
+    }
+
+    .p-inicio br,
+    .texto-humor-centro br,
+    .porque-usar-texto h2 br,
+    .p-porque-usar br,
+    .container-principal h2 br,
+    .titulo-especialista br {
+        display: none;
+    }
+
+    .botao-roxo {
+        font-size: 18px;
+        padding: 18px 22px;
+        margin-top: 18px;
+        margin-bottom: 20px;
+    }
+
+    .caixa-vantagens {
+        grid-template-columns: 1fr;
+        margin: 10px 16px 0;
+        padding: 12px 0;
+        min-height: 0;
+    }
+
+    .item-vantagem,
+    .item-dois,
+    .item-tres,
+    .item-quatro {
+        border-left: none;
+        border-bottom: 1px solid rgba(158, 155, 224, 0.7);
+        width: calc(100% - 32px);
+        margin: 0 auto;
+    }
+
+    .item-quatro {
+        border-bottom: none;
+    }
+
+    .container-principal,
+    .porque-usar-texto,
+    .container-especialista,
+    .secao-perguntas,
+    .secao-recursos {
+        padding: 40px 20px;
+    }
+
+    h2,
+    .porque-usar-texto h2,
+    .titulo-especialista,
+    .texto-humor-centro h2,
+    .coluna-texto h2,
+    .secao-perguntas .coluna-texto h2 {
+        font-size: clamp(32px, 9vw, 42px);
+    }
+
+    .p-sobre,
+    .p-porque-usar,
+    .texto-especialista p,
+    .texto-e-ilustracao,
+    .paragrafo-largo,
+    .coluna-texto > p,
+    .secao-perguntas .coluna-texto > p {
+        font-size: 15px;
+    }
+
+    .conteudo-especialista-superior {
+        flex-direction: column;
+    }
+
+    .foto-especialista {
+        flex-basis: auto;
+        width: 100%;
+        min-height: 220px;
+    }
+
+    .foto-especialista img {
+        min-height: 220px;
+    }
+
+    .conteudo-video-especialista {
+        padding: 20px 14px 14px;
+    }
+
+    .conteudo-video-especialista h2 {
+        font-size: 22px;
+    }
+
+    .texto-especialista p,
+    .texto-e-ilustracao {
+        max-width: none;
+    }
+
+    .container-humor {
+        min-height: 300px;
+    }
+
+    .texto-humor-centro {
+        max-width: 100%;
+        padding: 0 8px;
+    }
+
+    .texto-humor-centro p {
+        font-size: 16px;
+    }
+
+    .botao-amarelo {
+        max-width: 100%;
+        font-size: 15px;
+        padding: 12px 18px;
+    }
+
+    .container-duas-colunas {
+        min-height: auto;
+    }
+
+    .secao-recursos .container-duas-colunas {
+        justify-content: flex-start;
+    }
+
+    .card-pergunta {
+        border-radius: 24px;
+        padding: 16px 20px;
+    }
+
+    .card-pergunta strong {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 20px;
+    }
+
+    .secao-rodape {
+        padding: 30px 16px 40px;
+    }
+
+    .banner-chamada {
+        flex-direction: column;
+        text-align: center;
+        border-radius: 28px;
+        margin: 0 0 30px;
+        padding: 22px 18px;
+    }
+
+    .estrela-banner {
+        font-size: 30px;
+    }
+
+    .texto-banner h2 {
+        font-size: 24px;
+    }
+
+    .botao-banner {
+        padding: 12px 20px;
+    }
+
+    .rodape-inferior {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        padding: 0;
+        text-align: center;
+    }
+
+    .links-rodape {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px 22px;
+    }
+
+    .links-rodape a {
+        font-size: 17px;
+    }
+
+    .logo-rodape IMG {
+        width: 150px;
+    }
+
+    .direitos-autorais {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .frase-rodape {
+        border-left: none;
+        margin-left: 0;
+        padding-left: 0;
+    }
+
+    .cartao-formulario,
+    .cartao-avaliacao {
+        max-width: 100%;
+    }
+
+    .logo-formulario {
+        height: 96px;
+    }
+
+    .logo-formulario IMG {
+        height: 74px;
+    }
+
+    .cartao-formulario h1 {
+        font-size: 28px;
+        margin: 18px 16px 22px;
+    }
+
+    .formulario-padrao,
+    .formulario-avaliacao {
+        padding: 0 20px;
+    }
+
+    .grupo-data-nascimento {
+        gap: 8px;
+    }
+
+    .topo-interno,
+    .topo-interno-av {
+        padding: 12px 16px 4px;
+    }
+
+    .container-calendario {
+        padding: 8px 10px 28px;
+    }
+
+    .calendario {
+        padding: 18px 10px;
+        border-radius: 14px;
+    }
+
+    .calendario .cabecalho {
+        gap: 12px;
+    }
+
+    .calendario .cabecalho h1 {
+        font-size: 24px;
+    }
+
+    #dias-calendario {
+        grid-auto-rows: 48px;
+    }
+
+    #dias-calendario > div,
+    #dias-calendario > button {
+        min-height: 48px;
+        font-size: 16px;
+    }
+
+    .dias-semana div {
+        font-size: 11px;
+        padding: 9px 0;
+    }
+
+    .rodape-calendario {
+        justify-content: center;
+    }
+
+    .conteudo-modal {
+        max-height: calc(100vh - 30px);
+        overflow-y: auto;
+        padding: 24px 18px 18px;
+    }
+
+    .container-avaliacao {
+        align-items: flex-start;
+        padding: 16px 10px;
+    }
+
+    .cartao-avaliacao {
+        max-width: 100%;
+    }
+
+    .formulario-avaliacao {
+        padding: 0 20px;
+    }
+
+    .h1-avaliacao {
+        margin-right: 12px;
+        margin-left: 12px;
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 380px) {
+    .barra-navegacao {
+        justify-content: center;
+    }
+
+    .logo {
+        width: 100%;
+        text-align: center;
+    }
+
+    .botao-cabecalho {
+        margin: 0 auto;
+    }
+
+    .menu-links {
+        font-size: 15px;
+        gap: 8px 14px;
+    }
+
+    .botao-registrar,
+    .botao-autoavaliacao {
+        width: 100%;
+        text-align: center;
+    }
+
+    .rodape-registro,
+    .rodape-calendario {
+        justify-content: stretch;
+    }
+
+    .grupo-data-nascimento {
+        grid-template-columns: 1fr;
+    }
+
+    .grupo-data-nascimento input {
+        height: 42px;
+    }
 }
